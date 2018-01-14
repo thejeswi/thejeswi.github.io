@@ -1,0 +1,89 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../static/style.css">
+<title>Toying with an idea for an ideation platform — thejeswi's musings</title>
+<style>
+body {
+        background:url("../../static/bg.jpg")
+    }
+</style>
+<body>
+  <header>
+    <h1>thejeswi's musings</h1>
+    <nav>
+      <ul class="nav navbar-nav">
+          <li><a href="../../">About</a></li>
+        
+          <li class="active"><a href="../../blog/">Blog</a></li>
+        
+          <li><a href="../../projects/">Projects</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+  <div class="page">
+    
+  
+  <div class="blog-post">
+  
+    <h2>Toying with an idea for an ideation platform</h2>
+  
+  <p class="meta">
+    written on 2018-01-14
+  </p>
+  <h3>Cheatstorm technique of ideation:</h3>
+<p><a href="http://dl.acm.org/citation.cfm?id=2466177">Faste, Haakon, et al</a> describe novel method of ideation called Cheatstorm. Cheatstorm involves usage of ideas resulting from many brainstorming sessions and randomly combining them to produce new innovative ideas. Their research shows that for distributed collaborative teams these techniques maybe well suited.</p>
+<p>The <a href="http://dl.acm.org/citation.cfm?id=2466177">paper</a> claims that ideation need not require the generation of new ideas. Rather, formation of new ideas can be done in more managed methods using Cheatstorming. Random ideas are presented as "idea seeds" and then participants generate new ideas by combining these "idea seeds".  The paper claims that ideation involves the sharing and interpretation of concepts in unintended and (ideally) unanticipated ways. Thus when the participants have to use unrelated idea seeds to build a new idea, they would be forced to make a creative connection between the</p>
+<h3>Finding a collection of idea seeds</h3>
+<p><a href="http://www.reddit.com">Reddit</a> has thousands of "subreddit"s which are independent forums about specific topics. Submissions to these forums have a score calculated using the votes received, views obtained and comments written in response. Thus a corpus with ideas and it's score can be generated using Reddit. Some subreddits where users posts ideas are:</p>
+<ul>
+<li><a href="http://www.reddit.com/r/lightbulb">Lightbulb</a>: Users post their ideas and inventions. (Another subreddit called Ideas was merged with this subreddit)</li>
+<li><a href="http://www.reddit.com/r/CrazyIdeas">CrazyIdeas</a>: Users posts less realistic ideas. This forum claims "There are no wrong ideas!"</li>
+<li><a href="http://www.reddit.com/r/ShowerThought">ShowerThought</a>: Users post their thoughts had during routine or mundane tasks. Although the posts are not specific to ideas, it has significantly more submissions. </li>
+<li>Some more: <a href="http://www.reddit.com/r/SomebodyMakeThis">SomebodyMakeThis</a>, <a href="http://www.reddit.com/r/AppIdeas">AppIdeas</a>,  <a href="http://www.reddit.com/r/somebodycodethis">somebodycodethis</a> and <a href="http://www.reddit.com/r/Startup_Ideas">Startup_Ideas</a>.</li>
+</ul>
+<p>A problem with this approach is that full sentences are obtained from this approach. A phrase is better suited to be an idea seed. We will need to find a method to extract only the key-phrases from these sentences.</p>
+<h3>Using PRAW for building a Corpus</h3>
+<p>Reddit provides an API for interacting with their website.
+A Python wrapper for this API called <a href="https://praw.readthedocs.io/">PRAW</a> simplifies the process by handling tasks such as authentication and network requests. Here is a code snippet to get the title, content and score of submissions during a number of days:</p>
+<div class="hll"><pre><span></span>    <span class="n">now</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">utcnow</span><span class="p">()</span>
+    <span class="n">earlier</span> <span class="o">=</span> <span class="n">now</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span> <span class="o">=</span> <span class="n">days_ago</span><span class="p">)</span>
+    <span class="n">later</span> <span class="o">=</span> <span class="n">earlier</span> <span class="o">+</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span> <span class="o">=</span> <span class="n">time_step</span><span class="p">)</span>
+
+    <span class="n">earlier_timestamp</span> <span class="o">=</span> <span class="n">calendar</span><span class="o">.</span><span class="n">timegm</span><span class="p">(</span><span class="n">earlier</span><span class="o">.</span><span class="n">utctimetuple</span><span class="p">())</span>
+    <span class="n">later_timestamp</span> <span class="o">=</span> <span class="n">calendar</span><span class="o">.</span><span class="n">timegm</span><span class="p">(</span><span class="n">later</span><span class="o">.</span><span class="n">utctimetuple</span><span class="p">())</span>
+
+    <span class="n">submissions</span> <span class="o">=</span> <span class="n">subreddit</span><span class="o">.</span><span class="n">submissions</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">earlier_timestamp</span><span class="p">,</span>
+                                        <span class="n">end</span><span class="o">=</span><span class="n">later_timestamp</span><span class="p">)</span>
+    <span class="n">posts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">submission</span> <span class="ow">in</span> <span class="n">submissions</span><span class="p">:</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="n">submission</span><span class="o">.</span><span class="n">title</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">submission</span><span class="o">.</span><span class="n">selftext</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">submission</span><span class="o">.</span><span class="n">score</span>
+        <span class="n">posts</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">title</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">score</span><span class="p">))</span>
+</pre></div>
+<p>Rest of the Python script along with the function above download five years of submissions from a specified subreddit. Since some subreddits have high amounts of data, it nicer to download submissions from only a few days at a time, so it can saved to the database in smaller segments. The script starts from five years in the past and iterates forward in time till the latest submissions can be downloaded. I used SQLite as the database for this purpose as it is fast and lightweight.</p>
+<h3>Extracting key-phrases from sentences</h3>
+<p>Key-phrases have to  be extracted from these sentences of the Reddit submissions. As with any NLP corpus, we have to handle stop words. "Stop words" are the most common words in a language and usually are not key-phrases. Discarding them before the keyword extraction step will be useful.</p>
+<p><a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">tf–idf</a> is the "vanilla" method of finding keywords in some given text. This works on a simple statistical method. tf-idf didn't provide very good results upon experimentation. I suppose, this is because a larger document of text is required and the one or two sentence from the Reddit submissions didn't work well.</p>
+<p>When looking around, I found the <a href="https://pdfs.semanticscholar.org/5a58/00deb6461b3d022c8465e5286908de9f8d4e.pdf">Rapid Keyword Extraction (RAKE)</a> algorithm. It works well with extracting key-phrases from individual documents. Also, it is on the lighter side in resource usage compared to methods involving machine learning. <a href="https://github.com/csurfer/rake-nltk">rake-nltk</a> is a Python library which implements RAKE and uses NLTK's features for doing so.
+Here is a snippet from a script to obtain key-phrases using rake-nltk:</p>
+<div class="hll"><pre><span></span><span class="k">def</span> <span class="nf">get_keywords</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Takes text and returns the keywords&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">text</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">None</span>
+    <span class="kn">from</span> <span class="nn">rake_nltk</span> <span class="kn">import</span> <span class="n">Rake</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">Rake</span><span class="p">()</span> <span class="c1"># Uses stopwords for english from NLTK, and all puntuation characters.</span>
+    <span class="n">r</span><span class="o">.</span><span class="n">extract_keywords_from_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">get_ranked_phrases</span><span class="p">()</span>
+</pre></div>
+<p>The results seem interesting:</p>
+<p><img width=650 src="/blog/toying-with-an-idea-for-an-ideation-platform/ideation.gif"></p>
+<p>Next, these ideation prompts have to be used in an interface for brainstorming. Let's cover that in the next blog post.</p>
+
+  </div>
+
+
+  </div>
+  </body>
+<link rel="stylesheet" href="../../static/pygments.css">
