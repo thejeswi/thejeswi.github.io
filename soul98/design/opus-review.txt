@@ -1,0 +1,128 @@
+Your build is a clean Vista demo. The OG image is a pasted-up collage. "Further" means more layers, more overlap and more clashing print textures, not more polish.
+
+## 1. Mechanisms
+1. **Scale clash.** Huge lips, mid-size lotuses and tiny 50 px heraldic beasts share one plane.
+2. **Edge bleed.** Lotuses, the skateboard, the eye stack and the legs are all cut off by the frame. Nothing sits politely inside it.
+3. **Cut-outs cross the chrome.** The dancer and the banknote cover the Paint window's frame.
+4. **The window is full.** Its canvas holds a Mughal miniature and a henna hand, not blank paper.
+5. **A sign-painter's headline.** Red Devanagari over Latin on a yellow tin plate with a cyan extrude, slightly tilted.
+6. **Clashing print styles.** Flat miniature colour, glossy airbrush, grey photocopy and halftone dots all sit together on one photoreal sky.
+
+## 2. Gaps
+1. **70% empty space.** It reads as one window on a wallpaper. Add 10 cut-outs. At least 3 cross the window edge and 4 get cut off by the viewport.
+2. **The canvas is a tech demo.** Shaded black tubes on cream look like a rubber material preview. Switch to riso halftone (§8) and seed a lotus or mandala on load, so the window opens already full.
+3. **The wallpaper is too soft.** The pastel blurred sky and glossy 3D lotuses read as Vista clip-art. Use a deeper sky, cloud edges roughened with `feTurbulence`/`feDisplacementMap` (scale 18), and grass noise on the hills. Redraw the lotuses in flat miniature style.
+
+## 3. Palette
+- `#2C64C8` sky, zenith
+- `#A9D2F7` sky, horizon
+- `#FFFFFF` clouds, gloss, the white borders round cut-outs
+- `#4E9A2A` hills
+- `#F3EAD3` canvas paper
+- `#FF48B0` default ink and lotus pink (Riso Fluorescent Pink)
+- `#0078BF` second ink plate (Riso Blue)
+- `#FFE419` sign yellow
+- `#D7261E` sign text and lips (sindoor red)
+- `#1FB8E6` sign extrude
+- `#1A0F2E` outlines and shadows
+
+Keep the 98.css grey chrome as it is.
+
+## 4. Type
+All fonts are at `github.com/google/fonts/tree/main/ofl/<name>`.
+- **(a) Sign.**
+  - Devanagari: **Yatra One** (`yatraone`), a typeface based on Indian hand-painted signs. 64 px at 1500 wide, 34 px on phone.
+  - Latin: **Baloo 2** ExtraBold 800 (`baloo2`), uppercase. 38 px desktop, 21 px phone. Letter-spacing 0.08em, adjusted until the Latin line is as wide as the Devanagari line.
+  - Stack the Devanagari on top, centred, line-height 0.92, with a 2 px gap.
+  - Rotate the whole plate −2°.
+  - Text in `#D7261E` with `text-shadow: 3px 3px 0 #1FB8E6`.
+- **(b) Brush accent:** **Kaushan Script** (`kaushanscript`). Use it once only: "moksha" near the left lotus, 44 px, rotated −8°, white with a 2 px `#1A0F2E` offset.
+- **(c) Other:**
+  - Banknote and stamp micro-text: **Tiro Devanagari Hindi** (`tirodevanagarihindi`), 9–11 px.
+  - UI: keep 98.css's bundled pixel font.
+
+## 5. Composition
+**1500×940:**
+- **Sign:** top centre, x 540–960, y 12–128.
+- **Paint window:** x 360–1040, y 170–720. Not top-left.
+- **Left:** a lotus stem running the full height, cut off by the left edge. Flowers bleed off the top-left and bottom-left corners. Desktop icons sit over the stem with a 1 px dark text-shadow.
+- **Right:** lips at x 1020–1300, y 150–420, tucked behind the window's top-right corner. The dancer stands in front of the window's right border, overlapping it by 40 px but never the canvas. The eye stack is cut off at the bottom-right.
+- **Bottom centre:** heraldic trio on the hill. The banknote covers the window's bottom-left corner by 60 px.
+
+**390×844:** stop going full-screen.
+- Window inset 10 px at the sides, top at 128, bottom 70 px above the taskbar.
+- Sign fills the area above the window.
+- Lips cut off at top-right; a lotus peeks out at bottom-left.
+- Dancer cut off at the right edge, 14 px over the window border.
+
+**Collage rule:** every cut-out has a white border and touches either a viewport edge or another element.
+
+**Z-order, back to front:**
+1. Sky
+2. Clouds
+3. Hills
+4. Ghost mudra hand
+5. Back cut-outs (lips, big lotuses)
+6. Sign
+7. Icons
+8. Windows
+9. Front cut-outs with `pointer-events: none` (dancer, banknote, foreground lotus)
+10. Taskbar
+11. Start menu
+
+## 6. Motif inventory
+- ★ **Lotus ×3 sizes:** flat miniature-style fills, 1.5 px dark outline, 4 px white border.
+- ★ **Sign plate:** flat yellow tin, ragged `clip-path` edge, cyan offset border, airbrushed grime at the corners.
+- ★ **Glossy lips:** red airbrush gradient `#E0182D`→`#7A0010`, two white highlight ellipses, gold tooth.
+- **Henna hand in abhaya mudra:** cut-out style, henna `#9A3412` line pattern.
+- **Ghost mudra hand:** the same outline in white at 35% opacity, sitting in the sky.
+- **"₹ आत्मा" banknote:** grey halftone, guilloche ellipses, two panels skewed 6°/−4° to look folded.
+- **Dancer silhouette:** green halftone-dot fill, yellow outline.
+- **Third-eye stack:** airbrushed, cut off at the edge.
+- **Heraldic trio (horse, makara, lion):** 44 px, one colour each.
+- **Fairy sticker:** glossy pink-to-yellow gradient, rotated 12°.
+- **Paisley tape strips:** halftone, used on two window corners.
+- **Bubbles:** keep 3 small ones only.
+
+## 7. Chrome
+- Keep the 98 bevel exactly. The clash with the collage is the point.
+- Title bar: `linear-gradient(90deg,#0A246A,#3A6EA5)`.
+- Shadow: `box-shadow: 4px 5px 0 rgba(26,15,46,.28)`, hard with no blur, like a paste-up.
+- Never rotate the window, so pointer mapping stays exact.
+- Canvas well: an 8 px painted miniature frame (red, yellow and green border) made with `border-image` from an inline SVG data-URI.
+- Canvas: paper `#F3EAD3`, seeded on load with a lotus-mask pattern so it opens as a shrine that is still growing.
+
+## 8. Canvas rendering: riso duotone with halftone and misregistration
+The normal map and specular highlight are the wrong idea. They are what make the strokes look like rubber tubes. Change only the display pass:
+1. Delete `slope`, `n`, `diff`, `spec` and `shadow`.
+2. **Plate A (fill):** `a = t`, using your current `t`.
+3. **Plate B (fronts):** `b = smoothstep(.10,.35, v)`, sampled at `uv + vec2f(1.5,-1.0)*px`. That fixed offset is the misregistration. It costs one extra tap and removes a `pow`, so the pass gets no heavier.
+4. **Halftone screen** at device resolution, cell = 4.5·dpr px, angles 15° for A and 75° for B.
+   - `d = length(fract(R*pos.xy/cell)-.5)`
+   - `dotA = 1-smoothstep(r-fw, r+fw, d)`, where `r = .62*sqrt(a)` and `fw = fwidth(d)`
+   - Use solid ink where `a > .85` so strokes stay crisp.
+5. **Combine like overprinted ink (multiply):** `col = paper * mix(1, inkA, dotA*.95) * mix(1, inkB, dotB*.85)`.
+6. Keep the per-pixel grain and add 2% low-frequency fibre noise.
+
+Defaults: ink A `#FF48B0`, ink B fixed `#0078BF`. Palette swatches change ink A only.
+
+## 9. Motion
+- **Clouds:** one layer, `translateX` 0→60 px, 90 s linear, alternating.
+- **Bubbles:** `translateY` ±12 px, 18–26 s, ease-in-out, staggered.
+- **Fairy sticker:** rotate ±3°, 4 s ease-in-out.
+- **Window open:** scale .92→1 in `steps(4)`, 120 ms, for a 98 feel.
+- **Canvas:** only the reaction–diffusion growth moves. Misregistration and the halftone screen stay fixed.
+- **Perfectly still:** sign, lips, cut-outs that overlap the window, chrome, taskbar.
+- Animate transform and opacity only, with `will-change` on 3 layers at most. Pause when `document.hidden` and under `prefers-reduced-motion`.
+
+## 10. Cut
+- Normal, diffuse and specular shading
+- The large blurred white cloud and the 70 px bubble
+- The glossy 3D Vista lotuses
+- The blank canvas on load
+- The full-screen phone window
+- Feed/Kill/Speed sliders in the main view: move them to an Options › Chemistry… dialog
+- Black as the default ink
+
+## 11. Failure mode
+The cut-outs end up as clean flat vectors with even strokes and no overlap, which reads as a Canva sticker pack. Each one needs a slightly jagged white border (`feDisplacementMap` scale 2), a different print style from its neighbours, and contact with an edge or the window.

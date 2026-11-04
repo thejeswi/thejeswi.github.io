@@ -1,0 +1,2 @@
+Static site: SOUL.EXE / Moksha Desktop 98. Served at /soul98/.
+No build step: open index.html. Source of truth lives outside this repo.

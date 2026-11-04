@@ -1,0 +1,71 @@
+# Design direction: push "SOUL.EXE / Moksha Desktop 98" further
+
+You are the design director. I built the thing in the screenshots; the OG image the user gave me is the
+target feeling. They said: "this design aesthetic goes further … use opus with our current project and the og
+image I shared". So: what does "further" mean, concretely, and what do I change?
+
+## What exists now (read the files if useful)
+
+- `/var/home/tpman/Personal/soul98/index.html` — Win98 desktop: 4 desktop icons, taskbar + start menu + tray
+  clock, five windows (Paint, System Properties, Read Me, Recycle Bin, About), 98.css chrome.
+- `css/desktop.css` — my overrides: layout, taskbar, start menu, paint-window internals, phone layout.
+- `assets/wallpaper.svg` — hand-drawn Frutiger Aero scene: gradient sky, blurred clouds, bliss hills,
+  two lotus flowers, gloss bubbles. 1600×900, `background-size: cover`.
+- `js/paint.js` — WebGPU painting app: Gray-Scott reaction–diffusion in WGSL on a 300–760 px sim grid,
+  displayed at device resolution with a fake normal map, specular and paper grain. Ink colour from a
+  28-swatch VGA-ish palette; black ink on cream paper by default.
+- Screenshots: `screenshots/desktop.png` (1500×940), `screenshots/canvas-closeup.png` (2× canvas),
+  `screenshots/phone.png` (390×844). Reference: `design/og-reference.jpg`.
+
+Hard constraints:
+
+- Static files over Tailscale HTTPS, no build step, **no CDN and no external image assets**. Everything is
+  inline SVG, CSS, WGSL, or a locally vendored font. Fonts must be open-licence and downloadable by me —
+  name the exact family (and where it lives) so I can vendor it.
+- It must stay a real desktop: draggable windows, working taskbar, usable at 390×844 on a phone.
+- The canvas is a live GPU program: 60 fps desktop, ~300–760 px sim grid, must not get heavier than now.
+- 98.css is vendored (MIT) and I can override it in `desktop.css`, not edit it.
+
+## Answer format
+
+Compact spec, bullets, no preamble, no code blocks longer than 6 lines. Total under ~1100 words.
+Be opinionated: pick values, not options. If you think my approach is wrong, say so in one line and give
+the replacement.
+
+## Questions
+
+1. **Mechanisms (≤130 w).** Name the six mechanisms that make the OG image feel further than my build —
+   the specific graphic decisions, not adjectives.
+
+2. **Gaps (≤160 w).** My three biggest aesthetic gaps against that, each with the concrete fix.
+
+3. **Palette (≤90 w).** 8–10 hex values with a role each (sky, paper, ink, accent 1/2, chrome tint, gloss
+   white, shadow). It must still read as Frutiger Aero *and* hold the candy cut-out colours.
+
+4. **Type (≤120 w).** Exact open-licence families for: (a) the Devanagari + English sign ("आप आत्मा हैं /
+   YOU ARE A SOUL"), (b) the brush-script accent, (c) anything else. Give size, case, tracking, rotation,
+   and how the Devanagari and Latin lines stack.
+
+5. **Desktop composition (≤170 w).** For 1500×940 and 390×844: zones, what floats vs. what is cropped by
+   the viewport edge, where the Paint window sits, where type sits, and how I stop it reading as
+   "wallpaper + window" and start reading as a collage. Include z-order from back to front.
+
+6. **Motif inventory (≤160 w).** 8–12 elements I should draw as SVG to reach that density, one line of
+   style spec each (glossy plastic / halftone print / scanner-cut / airbrush), and mark the three that are
+   essential. Remember: no photographs, no external images — everything hand-drawn vector or shader.
+
+7. **Chrome (≤110 w).** How the Win98 window should be treated to belong in the collage: bevel and title-bar
+   tint, border, shadow or no shadow, interior (the canvas) as shrine rather than blank paper. Exact CSS-ish
+   values where you can.
+
+8. **Canvas rendering (≤160 w).** Pick ONE treatment for the WebGPU output that matches the collage:
+   halftone/Bayer dither, riso duotone with misregistration, paper fibre + ink bleed, or something else.
+   Specify the shader maths/passes I should change in the display pass, and the default ink colour in that
+   scheme.
+
+9. **Motion (≤110 w).** What moves on the desktop and in the canvas, with durations/easings; what must stay
+   perfectly still. Keep it cheap — no layout thrash.
+
+10. **Cut (≤70 w).** What in my current build should I delete or stop doing.
+
+11. **Failure mode (≤50 w).** The single most likely way this ends up looking cheap.
