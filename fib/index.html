@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d12">
-<title>fib · planning poker</title>
+<title>🚀 fib · planning poker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
 <style>
   :root {
     --bg: #0b0d12;
@@ -21,7 +22,6 @@
     --good: #34d399;
     --warn: #fbbf24;
     --bad: #f87171;
-    --radius: 14px;
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
     --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
@@ -40,20 +40,19 @@
     -webkit-font-smoothing: antialiased;
   }
   button { font: inherit; color: inherit; cursor: pointer; }
-  input, textarea { font: inherit; color: inherit; }
-  a { color: var(--accent2); }
+  input { font: inherit; color: inherit; }
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px 60px; }
 
   /* ---------- header ---------- */
   header.top {
     display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-    padding: 16px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 22px;
+    padding: 16px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 26px;
   }
   .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: -.02em; font-size: 17px; }
   .brand .mark {
     width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
-    background: linear-gradient(145deg, var(--accent), #4f46e5); color: #fff; font-family: var(--mono); font-size: 13px;
+    background: linear-gradient(145deg, var(--accent), #4f46e5); color: #fff; font-family: var(--mono); font-size: 16px;
   }
   .brand small { color: var(--muted); font-weight: 500; font-size: 13px; letter-spacing: 0; }
   .grow { flex: 1 1 auto; }
@@ -72,17 +71,13 @@
   .btn.primary:hover { filter: brightness(1.08); }
   .btn.ghost { background: transparent; }
   .btn.small { padding: 4px 9px; font-size: 12px; }
-  .btn.danger:hover { border-color: var(--bad); color: var(--bad); }
   .btn:disabled { opacity: .45; cursor: not-allowed; }
-  .btn.copied { border-color: var(--good); color: var(--good); }
+  .bigbtn { padding: 10px 18px; font-size: 14.5px; border-radius: 11px; }
 
   .who { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
-  .who input {
-    background: transparent; border: 1px solid transparent; border-radius: 7px; padding: 4px 6px; width: 110px; color: var(--text);
-  }
+  .who input { background: transparent; border: 1px solid transparent; border-radius: 7px; padding: 4px 6px; width: 110px; color: var(--text); }
   .who input:hover, .who input:focus { border-color: var(--line); outline: none; background: var(--card); }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); display: inline-block; }
-  .dot.off { background: var(--faint); }
   .dot.busy { background: var(--warn); }
 
   /* ---------- landing ---------- */
@@ -92,20 +87,20 @@
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
   .panel + .panel { margin-top: 12px; }
   .lbl { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: var(--faint); margin-bottom: 6px; }
-  .field {
-    width: 100%; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; outline: none;
-  }
+  .field { width: 100%; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; outline: none; }
   .field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,108,255,.18); }
   .row { display: flex; gap: 8px; }
   .row .field { flex: 1 1 auto; min-width: 0; }
   .row .field.code { font-family: var(--mono); letter-spacing: .14em; text-transform: lowercase; }
   .err { color: var(--bad); font-size: 13px; margin-top: 8px; min-height: 18px; }
 
-  /* ---------- room layout ---------- */
-  .room { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
-  @media (max-width: 860px) { .room { grid-template-columns: minmax(0, 1fr); } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  .card + .card { margin-top: 14px; }
+  /* ---------- room board ---------- */
+  .board { max-width: 760px; margin: 0 auto; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); margin-bottom: 6px; display: flex; gap: 10px; align-items: center; }
+  .headline { font-size: 26px; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 6px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 20px; }
+  .empty { color: var(--muted); text-align: center; padding: 26px 8px; }
 
   /* participants strip */
   .people { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -124,13 +119,6 @@
     font-family: var(--mono); font-weight: 700; color: var(--text); background: rgba(124,108,255,.2);
     border-radius: 6px; padding: 0 6px; font-size: 12.5px;
   }
-
-  /* active issue */
-  .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); margin-bottom: 6px; display: flex; gap: 10px; align-items: center; }
-  .issue-title { font-size: 24px; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; margin: 0 0 6px; overflow-wrap: anywhere; }
-  .issue-sub { color: var(--muted); font-size: 13.5px; margin-bottom: 20px; }
-  .empty { color: var(--muted); text-align: center; padding: 26px 8px; }
-  .empty b { display: block; color: var(--text); margin-bottom: 6px; font-size: 17px; }
 
   /* vote cards */
   .cards { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 18px 0 16px; perspective: 900px; }
@@ -152,9 +140,7 @@
   .vote .k { position: absolute; top: 6px; left: 8px; font-size: 9.5px; color: var(--faint); font-weight: 500; }
   .vote.sel .k { color: rgba(255,255,255,.7); }
   .vote.sym { font-size: clamp(16px, 3vw, 26px); }
-  @media (max-width: 640px) {
-    .vote { max-height: none; }
-  }
+  @media (max-width: 640px) { .vote { max-height: none; } }
   @media (max-width: 520px) {
     .vote.sel::after { display: none; }
     .vote.sel { transform: translateY(-4px); }
@@ -172,56 +158,21 @@
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
   .stat { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-  .stat .n { font-family: var(--mono); font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+  .stat .n { font-family: var(--mono); font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   .stat .l { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--faint); }
   .dist { display: grid; gap: 6px; margin-bottom: 16px; }
   .drow { display: grid; grid-template-columns: 24px 1fr 26px; gap: 9px; align-items: center; font-size: 13px; }
   .dbar { height: 9px; border-radius: 999px; background: var(--bg2); overflow: hidden; }
   .dbar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
   .drow .n { font-family: var(--mono); text-align: right; color: var(--muted); }
-  .verdict { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; font-size: 13.5px; }
+  .verdict { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; font-size: 13.5px; }
   .badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
   .badge.good { background: rgba(52,211,153,.14); color: var(--good); }
   .badge.mid { background: rgba(251,191,36,.14); color: var(--warn); }
   .badge.split { background: rgba(248,113,113,.14); color: var(--bad); }
-  .estim { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .estim .mini {
-    width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2);
-    font-family: var(--mono); font-weight: 700; display: grid; place-items: center;
-  }
-  .estim .mini:hover { border-color: var(--line2); }
-  .estim .mini.sel { background: var(--good); color: #062a1c; border-color: transparent; }
-  .estim .mini.skip { width: auto; padding: 0 11px; font-family: var(--sans); font-size: 12.5px; color: var(--muted); }
-  .estim .mini.skip.sel { background: var(--line2); color: var(--text); }
+  .badge.neutral { background: var(--card2); color: var(--muted); }
 
-  /* sidebar issues */
-  .side .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .side .head h2 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); font-weight: 600; }
-  .add { display: flex; gap: 7px; margin-bottom: 10px; }
-  .add .field { padding: 8px 11px; font-size: 14px; }
-  .bulk { margin-bottom: 10px; }
-  .bulk textarea { width: 100%; min-height: 84px; resize: vertical; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; outline: none; font-size: 13.5px; }
-  .bulk textarea:focus { border-color: var(--accent); }
-  .bulk .row { margin-top: 7px; }
-  .issues { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 62vh; overflow: auto; }
-  .iss {
-    display: grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 9px; align-items: center;
-    padding: 9px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg2); cursor: pointer;
-    transition: border-color .13s, background .13s;
-  }
-  .iss:hover { border-color: var(--line2); background: #131926; }
-  .iss.active { border-color: var(--accent); background: rgba(124,108,255,.09); }
-  .iss .est {
-    width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-family: var(--mono);
-    font-weight: 700; font-size: 15px; background: var(--card2); color: var(--muted); border: 1px solid var(--line);
-  }
-  .iss .est.done { background: rgba(52,211,153,.14); color: var(--good); border-color: rgba(52,211,153,.3); }
-  .iss .est.skip { font-family: var(--sans); font-size: 11px; color: var(--faint); }
-  .iss .t { font-size: 13.5px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .iss .meta { font-size: 11px; color: var(--faint); display: flex; gap: 6px; align-items: center; margin-top: 2px; }
-  .iss .x { background: none; border: none; color: var(--faint); font-size: 16px; line-height: 1; padding: 4px 5px; border-radius: 6px; }
-  .iss .x:hover { color: var(--bad); background: rgba(248,113,113,.1); }
-  .hint { color: var(--faint); font-size: 12.5px; line-height: 1.5; margin-top: 12px; }
+  .hint { color: var(--faint); font-size: 12.5px; line-height: 1.5; margin-top: 14px; text-align: center; }
   .hint kbd { font-family: var(--mono); font-size: 11px; background: var(--card2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
 
   .banner {
@@ -237,7 +188,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><span class="mark">fib</span><span>planning poker</span><small>0 · 1 · 2 · 3 · 5 · 8</small></div>
+    <div class="brand"><span class="mark">🚀</span><span>fib · planning poker</span><small>0 · 1 · 2 · 3 · 5 · 8 · ? · ☕</small></div>
     <div class="grow"></div>
     <div id="hdr-right"></div>
   </header>
@@ -268,16 +219,17 @@
   const S = {
     code: null, name: '', ws: null, connected: false,
     state: null, retry: 0, retryTimer: null,
-    ui: { bulk: false, draft: '', bulkDraft: '', nameDraft: '', focus: null, err: '', busy: false },
+    ui: { nameDraft: '', err: '', busy: false },
   };
 
   let toastTimer;
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1600); }
 
-  // When the UI is served statically from GitHub Pages the realtime backend is the Worker;
-  // on the Worker itself everything is same-origin.
+  // When the UI is served statically (GitHub Pages, Cloudflare Pages) the realtime backend is the
+  // Worker; on the Worker itself (or wrangler dev on localhost) everything is same-origin.
   const WORKER = 'https://planning-poker.thejeswi-nk.workers.dev';
-  const ON_GH = /\.github\.io$/i.test(location.hostname);
+  const IS_LOCAL = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  const ON_GH = !IS_LOCAL && !/\.workers\.dev$/i.test(location.hostname);
   const API = ON_GH ? WORKER : '';
   const HOME = ON_GH ? location.pathname : '/';
   const roomUrl = (code) => ON_GH ? (location.pathname + '?room=' + code) : ('/r/' + code);
@@ -405,31 +357,12 @@
   }
 
   function act(action, el) {
-    const id = el?.dataset?.id ?? null;
     switch (action) {
       case 'vote': send({ type: 'vote', value: el.dataset.value }); break;
       case 'reveal': send({ type: 'reveal' }); break;
-      case 'revote': send({ type: 'revote', id }); break;
-      case 'select': send({ type: 'select_issue', id }); break;
-      case 'delete': send({ type: 'delete_issue', id }); break;
-      case 'next': send({ type: 'next_issue' }); break;
-      case 'estimate': {
-        const v = el.dataset.value === 'skip' ? 'skip' : el.dataset.value;
-        send({ type: 'set_estimate', value: v });
-        break;
-      }
-      case 'copy': copyLink(el); break;
-      case 'toggle-bulk': S.ui.bulk = !S.ui.bulk; render(); break;
-      case 'add-bulk': submitBulk(); break;
+      case 'reset': send({ type: 'reset' }); break;
+      case 'copy': copyLink(); break;
     }
-  }
-
-  function submitBulk() {
-    const raw = S.ui.bulkDraft || '';
-    const titles = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-    if (!titles.length) return;
-    send({ type: 'add_issues', titles });
-    S.ui.bulkDraft = ''; S.ui.bulk = false; render();
   }
 
   async function copyLink() {
@@ -447,17 +380,13 @@
     let h = 0; for (const c of String(name)) h = (h * 31 + c.charCodeAt(0)) % 360;
     return `hsl(${h}, 62%, 68%)`;
   }
+  const fmt = (x) => Number.isInteger(x) ? String(x) : x.toFixed(1);
 
   // Numeric stats use the six Fibonacci votes only; "?" and ☕ are counted separately.
   function voteStats(votes) {
-    const all = Object.values(votes).map(String);
+    const all = Object.values(votes || {}).map(String);
     const numVals = all.filter(v => FIB.includes(v)).map(Number);
-    const out = {
-      q: all.filter(v => v === '?').length,
-      coffee: all.filter(v => v === '☕').length,
-      n: numVals.length,
-      total: all.length,
-    };
+    const out = { q: all.filter(v => v === '?').length, coffee: all.filter(v => v === '☕').length, n: numVals.length, total: all.length };
     if (!numVals.length) return out;
     const sorted = [...numVals].sort((a, b) => a - b);
     out.avg = numVals.reduce((a, b) => a + b, 0) / numVals.length;
@@ -481,7 +410,7 @@
         <span class="roomtag"><span>${conn}</span><b>${esc(S.code)}</b>
           <button class="btn small ghost" data-action="copy" title="copy invite link">copy link</button>
         </span>
-        <span class="who"><span>you:</span><input id="rename-input" value="${esc(S.state?.participants?.find(p => p.id === st?.me)?.name || S.name)}" maxlength="40" autocomplete="off" spellcheck="false"></span>
+        <span class="who"><span>you:</span><input id="rename-input" value="${esc(st?.participants?.find(p => p.id === st?.me)?.name || S.name)}" maxlength="40" autocomplete="off" spellcheck="false"></span>
       </div>`;
   }
 
@@ -490,8 +419,8 @@
     $('hdr-right').innerHTML = '';
     $('app').innerHTML = `
       <div class="land">
-        <h1>Estimate together.</h1>
-        <p class="lede">A shared board for effort estimates. Everyone votes — hidden until revealed — then you pick the number. Sizes are Fibonacci: 0, 1, 2, 3, 5, 8.</p>
+        <h1>🚀 Estimate together.</h1>
+        <p class="lede">One round at a time: everyone picks a card — 0, 1, 2, 3, 5, 8, ? (unsure) or ☕ (break). Cards stay hidden until everyone is ready or someone reveals; you see the average, then reset for the next item.</p>
         <div class="panel">
           <label class="lbl" for="name-input">Your name</label>
           <input class="field" id="name-input" maxlength="40" placeholder="e.g. Anja" value="${n}" autocomplete="off" spellcheck="false">
@@ -531,166 +460,112 @@
   function renderRoom() {
     const st = S.state;
     if (!st) {
-      $('app').innerHTML = `<div class="card"><div class="empty">Connecting to room…</div></div>`;
+      $('app').innerHTML = `<div class="board"><div class="card"><div class="empty">Connecting to room…</div></div></div>`;
       return;
     }
-    const me = st.participants.find(p => p.id === st.me);
-    const cur = st.issues.find(i => i.id === st.currentId) || null;
-    const onlineCount = st.participants.filter(p => p.online).length;
-    const votedCount = st.participants.filter(p => p.online && p.voted).length;
+    const online = st.participants.filter(p => p.online);
+    const onlineCount = online.length;
+    const votedCount = online.filter(p => p.voted).length;
+    const revealed = st.revealed;
+    const myVote = st.myVote;
+    const disabled = revealed ? 'disabled' : '';
 
-    // ---- main voting panel ----
-    let mainHtml = '';
-    if (!cur) {
-      mainHtml = `<div class="card"><div class="empty"><b>No issue selected</b>Add an issue on the right${st.issues.length ? ', then click it to start voting' : ' and it starts right away'}.</div></div>`;
-    } else {
-      const votes = cur.revealed ? (cur.votes || {}) : null;
-      const stats = votes ? voteStats(votes) : null;
-      const myVote = cur.myVote;
-      const disabled = cur.revealed ? 'disabled' : '';
-      const cards = VOTE_CARDS.map((v, i) => {
-        const key = i < FIB.length ? String(i + 1) : (v === '?' ? '?' : 'C');
-        return `
+    const cards = VOTE_CARDS.map((v, i) => {
+      const key = i < FIB.length ? String(i + 1) : (v === '?' ? '?' : 'C');
+      return `
         <button class="vote ${myVote === v ? 'sel' : ''} ${FIB.includes(v) ? '' : 'sym'}" data-action="vote" data-value="${v}" ${disabled} aria-pressed="${myVote === v}">
           <span class="k">${key}</span>${v}
         </button>`;
-      }).join('');
-      const people = st.participants.map(p => {
-        const showVote = cur.revealed && p.vote !== undefined;
-        const cls = ['chip'];
-        if (p.id === st.me) cls.push('me');
-        if (!cur.revealed && p.voted) cls.push('ready');
-        return `<span class="${cls.join(' ')}">
-          <span class="av" style="background:${hue(p.name)}">${esc(initials(p.name))}</span>
-          <span>${esc(p.name)}${p.online ? '' : ' · away'}</span>
-          ${!cur.revealed && p.voted ? '<span class="tick">✓</span>' : ''}
-          ${showVote ? `<span class="v">${esc(p.vote)}</span>` : ''}
-        </span>`;
-      }).join('');
-
-      const issueIdx = st.issues.indexOf(cur) + 1;
-      let body = '';
-      if (!cur.revealed) {
-        const pips = st.participants.filter(p => p.online).map(p => `<span class="pip ${p.voted ? 'on' : ''}"></span>`).join('');
-        body = `
-          <div class="actionrow">
-            <span class="count"><span class="pips">${pips}</span>${votedCount} of ${onlineCount} ready</span>
-            <div class="grow"></div>
-            <button class="btn" data-action="reveal" ${votedCount ? '' : 'disabled'}>Reveal now</button>
-          </div>`;
-      } else {
-        const s2 = stats || { n: 0, q: 0, coffee: 0, total: 0, counts: {} };
-        const rows = [...FIB];
-        if (s2.q) rows.push('?');
-        if (s2.coffee) rows.push('☕');
-        const countOf = (v) => v === '?' ? s2.q : (v === '☕' ? s2.coffee : (s2.counts?.[v] || 0));
-        const maxC = Math.max(...rows.map(countOf), 1);
-        const dist = rows.map(v => {
-          const c = countOf(v);
-          return `<div class="drow"><span style="font-family:var(--mono)">${v}</span>
-            <span class="dbar"><i style="width:${(c / maxC) * 100}%"></i></span><span class="n">${c || ''}</span></div>`;
-        }).join('');
-        const fmt = (x) => Number.isInteger(x) ? String(x) : x.toFixed(1);
-        let verdict = '';
-        if (!s2.total) {
-          verdict = '<span class="badge split">nobody voted</span>';
-        } else {
-          const parts = [];
-          if (s2.q) parts.push(`<span class="badge mid">needs more info · ${s2.q}× ?</span>`);
-          if (s2.coffee) parts.push(`<span class="badge mid">coffee break · ${s2.coffee}× ☕</span>`);
-          if (s2.n) {
-            if (s2.q || s2.coffee) parts.push(`<span class="badge">numbers only · avg ${fmt(s2.avg)}</span>`);
-            else if (s2.n === 1) parts.push(`<span class="badge mid">one vote · ${s2.avg}</span>`);
-            else if (s2.allSame) parts.push(`<span class="badge good">consensus · everyone said ${s2.avg}</span>`);
-            else if (s2.spread === 1 || s2.spread === 2) parts.push(`<span class="badge mid">close · spread ${s2.spread}</span>`);
-            else parts.push(`<span class="badge split">discuss · spread ${s2.spread}</span>`);
-          }
-          verdict = parts.join(' ');
-        }
-        const estBtns = FIB.map(v => `<button class="mini ${cur.est === v ? 'sel' : ''}" data-action="estimate" data-value="${v}" title="set estimate ${v}">${v}</button>`).join('') +
-          `<button class="mini skip" data-action="estimate" data-value="skip" title="no estimate">skip</button>`;
-        body = `
-          <div class="results">
-            ${s2.n ? `<div class="stats">
-              <div class="stat"><div class="n">${fmt(s2.avg)}</div><div class="l">average</div></div>
-              <div class="stat"><div class="n">${fmt(s2.median)}</div><div class="l">median</div></div>
-              <div class="stat"><div class="n">${s2.n}</div><div class="l">numeric votes</div></div>
-            </div>
-            <div class="dist">${dist}</div>` : ''}
-            <div class="verdict">${verdict}</div>
-            <div class="lbl" style="margin-bottom:8px">${cur.est !== null && cur.est !== undefined ? 'Estimate' : 'Set the estimate'}</div>
-            <div class="estim">${estBtns}</div>
-            <div class="actionrow" style="margin-top:16px">
-              <button class="btn primary" data-action="next">Next issue →</button>
-              <button class="btn ghost" data-action="revote">Re-vote</button>
-              <div class="grow"></div>
-              <button class="btn ghost small" data-action="select" data-id="">close</button>
-            </div>
-          </div>`;
-      }
-
-      mainHtml = `<div class="card">
-        <div class="kicker"><span>issue ${issueIdx} of ${st.issues.length}</span>${cur.est !== null && cur.est !== undefined ? `<span class="badge good">estimated ${esc(cur.est)}</span>` : ''}</div>
-        <h2 class="issue-title">${esc(cur.title || ('Issue ' + issueIdx))}</h2>
-        <div class="issue-sub">${cur.revealed ? 'Votes are in.' : 'Pick your estimate. Votes stay hidden until everyone is ready or someone reveals.'}</div>
-        <div class="people">${people}</div>
-        <div class="cards">${cards}</div>
-        ${body}
-      </div>`;
-    }
-
-    // ---- sidebar ----
-    const issItems = st.issues.map((x, idx) => {
-      const active = x.id === st.currentId;
-      const est = x.est;
-      const estCls = est === null || est === undefined ? '' : 'done';
-      const badge = est === null || est === undefined
-        ? (x.revealed ? '–' : (x.voteCount ? `${x.voteCount}/${onlineCount}` : '·'))
-        : est;
-      const badgeCls = est === null || est === undefined ? (x.revealed ? 'skip' : '') : estCls;
-      const status = active && !x.revealed ? 'voting' : (x.revealed && (est === null || est === undefined) ? 'revealed' : '');
-      const label = x.title || ('Issue ' + (idx + 1));
-      const unnamed = !x.title ? 'style="color:var(--muted)"' : '';
-      return `<li class="iss ${active ? 'active' : ''}" data-action="select" data-id="${esc(x.id)}">
-        <span class="est ${badgeCls}">${esc(badge)}</span>
-        <div><div class="t" ${unnamed}>${esc(label)}</div>${status ? `<div class="meta">${status}</div>` : ''}</div>
-        <button class="x" data-action="delete" data-id="${esc(x.id)}" title="delete issue">×</button>
-      </li>`;
     }).join('');
 
-    const sideHtml = `<div class="card side">
-      <div class="head"><h2>Issues <span style="color:var(--faint)">${st.issues.length}</span></h2>
-        <button class="btn small ghost" data-action="toggle-bulk">${S.ui.bulk ? 'one at a time' : 'paste a list'}</button></div>
-      ${S.ui.bulk ? `
-        <div class="bulk">
-          <textarea id="bulk-input" placeholder="One issue per line…">${esc(S.ui.bulkDraft)}</textarea>
-          <div class="row"><button class="btn primary small" data-action="add-bulk">Add all</button></div>
-        </div>` : `
-        <form class="add" id="add-form">
-          <input class="field" id="add-input" maxlength="300" placeholder="Add an issue (title optional)…" value="${esc(S.ui.draft)}" autocomplete="off">
-          <button class="btn" type="submit" title="Empty = unnamed issue">Add</button>
-        </form>`}
-      <ul class="issues">${issItems || ''}</ul>
-      ${st.issues.length ? '' : '<div class="hint" style="margin-top:10px">Nothing here yet. Type a title above, or press Add with the box empty for an unnamed issue — the first one opens for voting automatically.</div>'}
-      <div class="hint">Keys <kbd>0</kbd>…<kbd>8</kbd> vote · <kbd>?</kbd> unsure · <kbd>C</kbd> ☕ break · <kbd>R</kbd> reveal · <kbd>N</kbd> next. Votes reveal automatically when every online player has voted.</div>
-    </div>`;
+    const people = st.participants.map(p => {
+      const cls = ['chip'];
+      if (p.id === st.me) cls.push('me');
+      if (!revealed && p.voted) cls.push('ready');
+      const showVote = p.vote !== undefined;
+      return `<span class="${cls.join(' ')}">
+        <span class="av" style="background:${hue(p.name)}">${esc(initials(p.name))}</span>
+        <span>${esc(p.name)}${p.online ? '' : ' · away'}</span>
+        ${!revealed && p.voted ? '<span class="tick">✓</span>' : ''}
+        ${showVote ? `<span class="v">${esc(p.vote)}</span>` : ''}
+      </span>`;
+    }).join('');
 
-    $('app').innerHTML = `<div class="room"><div class="main">${mainHtml}</div><div class="side-col">${sideHtml}</div></div>`;
+    let body = '';
+    if (!revealed) {
+      const pips = online.map(p => `<span class="pip ${p.voted ? 'on' : ''}"></span>`).join('');
+      body = `
+        <div class="actionrow">
+          <span class="count"><span class="pips">${pips}</span>${votedCount} of ${onlineCount} ready</span>
+          <div class="grow"></div>
+          <button class="btn bigbtn" data-action="reveal" ${st.voteCount ? '' : 'disabled'}>Reveal now</button>
+        </div>`;
+    } else {
+      const s2 = voteStats(st.votes);
+      const rows = [...FIB];
+      if (s2.q) rows.push('?');
+      if (s2.coffee) rows.push('☕');
+      const countOf = (v) => v === '?' ? s2.q : (v === '☕' ? s2.coffee : (s2.counts?.[v] || 0));
+      const maxC = Math.max(...rows.map(countOf), 1);
+      const dist = rows.map(v => {
+        const c = countOf(v);
+        return `<div class="drow"><span style="font-family:var(--mono)">${v}</span>
+          <span class="dbar"><i style="width:${(c / maxC) * 100}%"></i></span><span class="n">${c || ''}</span></div>`;
+      }).join('');
 
-    // restore focus
-    if (S.ui.focus === 'add') {
-      const el = $('add-input');
-      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
-    } else if (S.ui.focus === 'bulk') {
-      const el = $('bulk-input'); if (el) el.focus();
+      let verdict = '';
+      if (!s2.total) {
+        verdict = '<span class="badge split">nobody voted</span>';
+      } else {
+        const parts = [];
+        if (s2.q) parts.push(`<span class="badge mid">needs more info · ${s2.q}× ?</span>`);
+        if (s2.coffee) parts.push(`<span class="badge mid">coffee break · ${s2.coffee}× ☕</span>`);
+        if (s2.n) {
+          if (s2.q || s2.coffee) parts.push(`<span class="badge neutral">numbers only · avg ${fmt(s2.avg)}</span>`);
+          else if (s2.n === 1) parts.push(`<span class="badge mid">one vote · ${s2.avg}</span>`);
+          else if (s2.allSame) parts.push(`<span class="badge good">consensus · everyone said ${s2.avg}</span>`);
+          else if (s2.spread === 1 || s2.spread === 2) parts.push(`<span class="badge mid">close · spread ${s2.spread}</span>`);
+          else parts.push(`<span class="badge split">discuss · spread ${s2.spread}</span>`);
+        }
+        verdict = parts.join(' ');
+      }
+
+      body = `
+        <div class="results">
+          ${s2.n ? `<div class="stats">
+            <div class="stat"><div class="n">${fmt(s2.avg)}</div><div class="l">average</div></div>
+            <div class="stat"><div class="n">${fmt(s2.median)}</div><div class="l">median</div></div>
+            <div class="stat"><div class="n">${s2.n}</div><div class="l">numeric votes</div></div>
+          </div>
+          <div class="dist">${dist}</div>` : ''}
+          <div class="verdict">${verdict}</div>
+          <div class="actionrow">
+            <button class="btn primary bigbtn" data-action="reset">Reset · next item</button>
+          </div>
+        </div>`;
     }
-    S.ui.focus = null;
+
+    $('app').innerHTML = `
+      <div class="board">
+        <div class="card">
+          <div class="kicker"><span>round</span>${revealed
+            ? '<span class="badge good">revealed</span>'
+            : '<span class="badge neutral">voting</span>'}</div>
+          <h2 class="headline">${revealed ? '🚀 Result' : '🚀 How big is this?'}</h2>
+          <div class="sub">${revealed
+            ? 'Votes are in. Take the average, then reset for the next item.'
+            : 'Pick a card. Votes stay hidden until everyone is ready, or someone hits Reveal.'}</div>
+          <div class="people">${people}</div>
+          <div class="cards">${cards}</div>
+          ${body}
+        </div>
+        <div class="hint">Keys <kbd>0</kbd>…<kbd>8</kbd> vote · <kbd>?</kbd> unsure · <kbd>C</kbd> ☕ break · <kbd>R</kbd> reveal / reset. Votes reveal automatically when every online player has voted.</div>
+      </div>`;
   }
 
   function render() {
     if (!S.code) { renderHeader(); renderLanding(); bindLanding(); return; }
     if (!S.name) { renderHeader(); nameGate(); bindGate(); return; }
-    if (!S.state) { renderHeader(); renderRoom(); return; }
     renderHeader();
     renderRoom();
     bindRoom();
@@ -718,30 +593,10 @@
     if (ni) ni.focus();
   }
   function bindRoom() {
-    const add = $('add-input');
-    add?.addEventListener('input', () => { S.ui.draft = add.value; });
-    add?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        const t = add.value.trim(); // empty → unnamed issue
-        send({ type: 'add_issues', titles: [t] });
-        S.ui.draft = ''; S.ui.focus = 'add';
-        add.value = '';
-      }
-    });
-    $('add-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const t = (add?.value || '').trim(); // empty → unnamed issue
-      send({ type: 'add_issues', titles: [t] });
-      S.ui.draft = ''; S.ui.focus = 'add';
-      render();
-    });
-    const bulk = $('bulk-input');
-    bulk?.addEventListener('input', () => { S.ui.bulkDraft = bulk.value; });
     const rn = $('rename-input');
     rn?.addEventListener('change', () => {
       const n = rn.value.trim().slice(0, 40);
-      if (n && n !== S.name) { S.name = n; store.name = n; S.ui.focus = null; send({ type: 'rename', name: n }); }
+      if (n && n !== S.name) { S.name = n; store.name = n; send({ type: 'rename', name: n }); }
       else rn.value = S.name;
     });
     rn?.addEventListener('keydown', (e) => { if (e.key === 'Enter') rn.blur(); });
@@ -751,11 +606,7 @@
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]');
     if (!el) return;
-    if (el.dataset.action === 'select' && el.classList.contains('x')) return;
     act(el.dataset.action, el);
-    if (el.dataset.action === 'select') {
-      const inp = $('add-input'); if (inp) inp.value = S.ui.draft;
-    }
   });
 
   // keyboard shortcuts in room
@@ -764,13 +615,12 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
-    const cur = S.state.issues.find(i => i.id === S.state.currentId);
+    const revealed = S.state.revealed;
     const k = e.key.toLowerCase();
-    if (FIB.includes(e.key)) { if (cur && !cur.revealed) send({ type: 'vote', value: e.key }); }
-    else if (e.key === '?') { if (cur && !cur.revealed) send({ type: 'vote', value: '?' }); }
-    else if (k === 'c') { if (cur && !cur.revealed) send({ type: 'vote', value: '☕' }); }
-    else if (k === 'r') { if (cur && !cur.revealed) send({ type: 'reveal' }); }
-    else if (k === 'n') { if (cur && cur.revealed) send({ type: 'next_issue' }); }
+    if (!revealed && FIB.includes(e.key)) send({ type: 'vote', value: e.key });
+    else if (!revealed && e.key === '?') send({ type: 'vote', value: '?' });
+    else if (!revealed && k === 'c') send({ type: 'vote', value: '☕' });
+    else if (k === 'r') send({ type: revealed ? 'reset' : 'reveal' });
   });
 
   // ---------- boot ----------
@@ -785,7 +635,7 @@
   }
   render();
 
-  // keep heroku/cloudflare websocket alive
+  // keep the websocket alive
   setInterval(() => { if (S.ws && S.ws.readyState === WebSocket.OPEN) S.ws.send(JSON.stringify({ type: 'ping' })); }, 25000);
 })();
 </script>
