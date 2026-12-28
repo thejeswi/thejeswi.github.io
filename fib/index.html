@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d12">
-<title>🚀 fib · planning poker</title>
+<title>🚀 EstimateRocket · planning poker</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
 <style>
   :root {
@@ -188,7 +188,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><span class="mark">🚀</span><span>fib · planning poker</span><small>0 · 1 · 2 · 3 · 5 · 8 · ? · ☕</small></div>
+    <div class="brand"><span class="mark">🚀</span><span>EstimateRocket</span><small>planning poker · 0 · 1 · 2 · 3 · 5 · 8 · ? · ☕</small></div>
     <div class="grow"></div>
     <div id="hdr-right"></div>
   </header>
@@ -419,8 +419,8 @@
     $('hdr-right').innerHTML = '';
     $('app').innerHTML = `
       <div class="land">
-        <h1>🚀 Estimate together.</h1>
-        <p class="lede">One round at a time: everyone picks a card — 0, 1, 2, 3, 5, 8, ? (unsure) or ☕ (break). Cards stay hidden until everyone is ready or someone reveals; you see the average, then reset for the next item.</p>
+        <h1>🚀 EstimateRocket</h1>
+        <p class="lede">Effort estimation in one round: everyone picks a card — 0, 1, 2, 3, 5, 8, ? (unsure) or ☕ (break). Cards stay hidden until everyone is ready or someone reveals; you see the average, then reset for the next item.</p>
         <div class="panel">
           <label class="lbl" for="name-input">Your name</label>
           <input class="field" id="name-input" maxlength="40" placeholder="e.g. Anja" value="${n}" autocomplete="off" spellcheck="false">
@@ -468,7 +468,7 @@
     const votedCount = online.filter(p => p.voted).length;
     const revealed = st.revealed;
     const myVote = st.myVote;
-    const disabled = revealed ? 'disabled' : '';
+    const disabled = '';
 
     const cards = VOTE_CARDS.map((v, i) => {
       const key = i < FIB.length ? String(i + 1) : (v === '?' ? '?' : 'C');
@@ -553,7 +553,7 @@
             : '<span class="badge neutral">voting</span>'}</div>
           <h2 class="headline">${revealed ? '🚀 Result' : '🚀 How big is this?'}</h2>
           <div class="sub">${revealed
-            ? 'Votes are in. Take the average, then reset for the next item.'
+            ? 'Votes are in. Take the average — pick a card to re-estimate, or reset for the next item.'
             : 'Pick a card. Votes stay hidden until everyone is ready, or someone hits Reveal.'}</div>
           <div class="people">${people}</div>
           <div class="cards">${cards}</div>
@@ -617,9 +617,9 @@
     if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
     const revealed = S.state.revealed;
     const k = e.key.toLowerCase();
-    if (!revealed && FIB.includes(e.key)) send({ type: 'vote', value: e.key });
-    else if (!revealed && e.key === '?') send({ type: 'vote', value: '?' });
-    else if (!revealed && k === 'c') send({ type: 'vote', value: '☕' });
+    if (FIB.includes(e.key)) send({ type: 'vote', value: e.key });
+    else if (e.key === '?') send({ type: 'vote', value: '?' });
+    else if (k === 'c') send({ type: 'vote', value: '☕' });
     else if (k === 'r') send({ type: revealed ? 'reset' : 'reveal' });
   });
 
