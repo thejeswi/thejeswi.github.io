@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thejeswi Preetham: software, hardware, homelab</title>
-<meta name="description" content="Thejeswi Preetham, software engineer in Berlin. Emacs user, open source lover, homelabber. Projects, hardware and writing.">
+<title>Thejeswi Preetham Kamatchi: backend and data engineer, Berlin</title>
+<meta name="description" content="Backend and data engineer in Berlin who also builds hardware. Little Tusk, a 3D bike workshop, Rust and WebGPU projects, and an ESP32 homelab.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="soul98/assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -68,11 +68,13 @@ h2 { margin: 0 0 .6rem; font: bold 1.4rem/1.3 var(--mono); }
 h2::before { content: "* "; content: "* " / ""; color: var(--star); }
 main p { margin: 0 0 1rem; max-width: 65ch; }
 
-.projects { margin: 0 0 1rem; }
-.projects div { padding: .8rem 0; border-top: 1px solid var(--rule); }
-.projects dt { font-weight: bold; }
-.projects dd { margin: .15rem 0 0; max-width: 65ch; }
-.projects .stack { color: var(--soft); font: .9rem/1.5 var(--mono); }
+.lead { font-size: 1.3rem; line-height: 1.5; font-weight: bold; }
+.work { margin: 0 0 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.work h3 { margin: 0 0 .3rem; font: 800 1.7rem/1.2 "Baloo 2", Verdana, sans-serif; }
+.work img { display: block; width: 100%; height: auto; margin: .9rem 0; border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+.stack { color: var(--soft); font: .9rem/1.5 var(--mono); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+.go a { display: inline-block; min-height: 44px; padding: .5rem 1.25rem .5rem 0; }
 
 .log { margin: 0; padding: 0; list-style: none; }
 .log li { display: grid; grid-template-columns: 11rem 1fr; gap: 0 1.25rem; padding: .5rem 0; }
@@ -84,7 +86,7 @@ footer a { color: #fff; }
 footer a:focus-visible { outline-color: #fff; }
 
 @media (max-width: 36rem) {
-  .log li { grid-template-columns: 1fr; }
+  .log li, .pair { grid-template-columns: 1fr; }
   .sign { padding-inline: 1rem; }
 }
 </style>
@@ -103,8 +105,8 @@ footer a:focus-visible { outline-color: #fff; }
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#hardware">Hardware</a></li>
-        <li><a href="#writing">Writing</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -112,63 +114,67 @@ footer a:focus-visible { outline-color: #fff; }
     <main id="main" tabindex="-1">
       <section id="about" aria-labelledby="h-about">
         <h2 id="h-about">About</h2>
-        <p>I’m a software engineer in Berlin. By day I build backend services and data pipelines, mostly in Python and Kotlin. The rest of the time I take things apart: bikes, computers, German law.</p>
-        <p>I used to export my GameMaker games, split them into a multi-part WinZip and copy the parts onto a stack of floppies to share them. Now I run parallel agents on a game prototype that exports straight to the browser.</p>
-        <p>I’m still an old-school Emacs user and I love open source. Lately I’m also into Rust, WebAssembly and WebGPU.</p>
+        <p class="lead">I’m a backend and data engineer in Berlin. I like products you can hold.</p>
+        <p>I’ve spent seven years building services and data pipelines, mostly in Python and Kotlin. At home I build ESP32 devices and run my own servers.</p>
+        <p>I used to export my GameMaker games, split them into a multi-part WinZip and copy the parts onto a stack of floppies to share them. Now I run parallel agents on a game prototype that exports straight to the browser. I still use Emacs, and I love open source.</p>
+        <p>My full name is Thejeswi Preetham Nagendra Kamatchi. Call me Thejeswi or Preetham, as you prefer.</p>
       </section>
 
       <section id="projects" aria-labelledby="h-projects">
         <h2 id="h-projects">Projects</h2>
-        <dl class="projects">
-          <div>
-            <dt><a href="https://thejeswi.github.io/littletusk/">Little Tusk</a></dt>
-            <dd>A small elephant that helps seniors, and anyone who finds the web confusing. It points at the right button and explains it in plain words.</dd>
-            <dd class="stack">Chrome extension, TypeScript</dd>
-          </div>
-          <div>
-            <dt><a href="https://thejeswi.github.io/rc100/">RC100 Workshop</a></dt>
-            <dd>My Triban RC100 bike in 3D. Recolour it, take it apart, follow the cables and check which parts fit.</dd>
-            <dd class="stack">3D model, parts inventory</dd>
-          </div>
-          <div>
-            <dt><a href="soul98/">SOUL.EXE</a></dt>
-            <dd>A Windows 98 desktop pasted onto Indian truck art, with a paint program where the ink grows.</dd>
-            <dd class="stack">WebGPU, with WebGL and canvas fallbacks</dd>
-          </div>
-          <div>
-            <dt><a href="https://thejeswi.github.io/meowdoku-web/">Meowdoku</a></dt>
-            <dd>A logic puzzle with cats: one per row, column and colour, and no two may touch.</dd>
-            <dd class="stack">Rust, WebAssembly</dd>
-          </div>
-          <div>
-            <dt><a href="https://github.com/thejeswi/BobGoesToJail">BobGoesToJail</a></dt>
-            <dd>Reads the German criminal code in English translation and works out whether Bob goes to jail. Built with Fabian Göttl and Aaron Kopp.</dd>
-            <dd class="stack">Python, NLP</dd>
-          </div>
-        </dl>
-        <p><a href="projects/">Older projects</a></p>
+        <article class="work">
+          <h3>Little Tusk</h3>
+          <img src="static/littletusk.webp" width="1200" height="750" alt="A demo inbox with a German scam email asking for 500 euros in gift cards. Tusk, a small elephant, says: Careful, this message pressures you like a scam. Shall I explain?" loading="lazy">
+          <p>A small elephant for seniors, and anyone who finds the web confusing. It points at the right button, explains it in plain words and, if you want, clicks it for you.</p>
+          <p>The safety rules are in code, not only in the prompt. Tusk can’t type into password, PIN or IBAN fields, asks before anything that can’t be undone, and stops at a monthly spending limit. Speech is recognised on the computer by default, and conversations survive a browser restart.</p>
+          <p class="stack">TypeScript, Chrome extension, LLM agent, SQLite and Whisper in WebAssembly</p>
+          <p class="go"><a href="https://thejeswi.github.io/littletusk/">Little Tusk website</a> <a href="https://github.com/thejeswi/littletusk">Little Tusk code</a></p>
+        </article>
+        <article class="work">
+          <h3>RC100 Workshop</h3>
+          <img src="static/rc100.webp" width="1200" height="750" alt="A 3D model of a grey Triban RC100 road bike with tan tyres, next to a panel for changing the colour of each part." loading="lazy">
+          <p>My own bike, as a 3D model in the browser. You can recolour it, take it apart and follow each cable.</p>
+          <p>It’s backed by an inventory of the real parts and every mount on the frame, so I can check what fits before I buy it. The model is generated by Python scripts in Blender.</p>
+          <p class="stack">Python, Blender, 3D in the browser</p>
+          <p class="go"><a href="https://thejeswi.github.io/rc100/">Open the 3D bike</a> <a href="https://github.com/thejeswi/rc100">RC100 code</a></p>
+        </article>
+        <div class="pair">
+        <article class="work">
+          <h3>SOUL.EXE</h3>
+          <img src="static/soul98.webp" width="1200" height="752" alt="A Windows 98 style desktop covered in Indian truck art, with a paint window showing a pink lotus pattern." loading="lazy">
+          <p>A Windows 98 desktop pasted onto Indian truck art. In its paint program the ink grows by simulated chemistry on the GPU, and it falls back to WebGL or the CPU.</p>
+          <p class="stack">WebGPU, WGSL, JavaScript</p>
+          <p class="go"><a href="soul98/">Open SOUL.EXE</a></p>
+        </article>
+        <article class="work">
+          <h3>Meowdoku</h3>
+          <img src="static/meowdoku.webp" width="1200" height="800" alt="A ten by ten puzzle grid in coloured regions with two cats placed." loading="lazy">
+          <p>A logic puzzle with cats: one per row, column and colour, and no two may touch. The same Rust code runs on the desktop and in the browser.</p>
+          <p class="stack">Rust, egui, WebAssembly</p>
+          <p class="go"><a href="https://thejeswi.github.io/meowdoku-web/">Play Meowdoku</a></p>
+        </article>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="h-experience">
+        <h2 id="h-experience">Experience</h2>
+        <ol class="log" reversed>
+          <li><b>2020 to now</b> <span><strong>Zalando, Berlin.</strong> Software engineer. Data pipelines and microservices, the APIs other teams build on, and their CI/CD and monitoring. Python, Kotlin, Kafka, PostgreSQL, Airflow, Databricks, AWS.</span></li>
+          <li><b>2019 to 2020</b> <span><strong>HolidayCheck, Munich.</strong> Microservices in Scala, JavaScript and Go, frontend features in TypeScript, test-driven.</span></li>
+          <li><b>2018 to 2019</b> <span><strong>University of Passau.</strong> Research assistant in NLP: a prototype that splits and cross-links German criminal law. M.Sc. in Computer Science.</span></li>
+          <li><b>2014 to 2015</b> <span><strong>EZ3-India, Bangalore.</strong> Co-founder of a 3D printing startup. Custom printer firmware features, a slicer integration and a web tool for print jobs.</span></li>
+        </ol>
       </section>
 
       <section id="hardware" aria-labelledby="h-hardware">
         <h2 id="h-hardware">Hardware</h2>
-        <p>Newest first:</p>
         <ol class="log" reversed>
-          <li><b>Proxmox</b> <span>My homelab. It runs Home Assistant, which talks to ESP32 devices I build with ESPHome.</span></li>
-          <li><b>Raspberry Pi</b> <span>A whole Linux machine on a small board.</span></li>
-          <li><b>Arduino</b> <span>Quick prototypes.</span></li>
-          <li><b>8051</b> <span>Where microcontrollers began for me.</span></li>
-          <li><b>PCs</b> <span>I’ve assembled many, and I know SSDs well.</span></li>
-          <li><b>DOS, Windows 95</b> <span>Where it all started.</span></li>
+          <li><b>ESP32</b> <span>I build my own devices with ESPHome and connect them to Home Assistant.</span></li>
+          <li><b>Proxmox</b> <span>My homelab, where Home Assistant and my other services run.</span></li>
+          <li><b>Printers, clocks</b> <span>3D printer firmware at EZ3, and an embedded shot clock for a basketball club.</span></li>
+          <li><b>8051 to Pi</b> <span>I started microcontrollers on the 8051, then moved to Arduino and Raspberry Pi.</span></li>
+          <li><b>PCs</b> <span>I’ve assembled many since DOS and Windows 95, and I know SSDs well.</span></li>
         </ol>
-      </section>
-
-      <section id="writing" aria-labelledby="h-writing">
-        <h2 id="h-writing">Writing</h2>
-        <p>Two posts from 2018:</p>
-        <ul class="links">
-          <li><a href="blog/toying-with-an-idea-for-an-ideation-platform/">Toying with an idea for an ideation platform</a></li>
-          <li><a href="blog/static-site-generation-with-lektor/">Static site generation with Lektor</a></li>
-        </ul>
       </section>
 
       <section id="contact" aria-labelledby="h-contact">
@@ -182,7 +188,7 @@ footer a:focus-visible { outline-color: #fff; }
     <p class="modeline" aria-hidden="true">-UUU:----F1&nbsp; index.org &nbsp; All &nbsp; (Org)</p>
   </div>
 
-  <footer>Night-sky photo on the older pages by <a href="https://unsplash.com/@martinjphoto">@martinjphoto</a>.</footer>
+  <footer><a href="blog/">Old blog posts</a> from 2018. Their night-sky photo is by <a href="https://unsplash.com/@martinjphoto">@martinjphoto</a>.</footer>
 </div>
 </body>
 </html>
