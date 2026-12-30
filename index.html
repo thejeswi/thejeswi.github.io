@@ -1,34 +1,188 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="./static/style.css">
-<title>Welcome to thejeswi&#39;s musings! — thejeswi's musings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thejeswi Preetham: software, hardware, homelab</title>
+<meta name="description" content="Thejeswi Preetham, software engineer in Berlin. Emacs user, open source lover, homelabber. Projects, hardware and writing.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="soul98/assets/favicon.svg" type="image/svg+xml">
 <style>
+@font-face { font-family: "Baloo 2"; src: url("static/baloo2-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --desk: #006d6d;
+  --paper: #fffdf5; --ink: #1a0f2e; --soft: #51485f;
+  --link: #0b3fa8; --star: #a3164f; --rule: #cfc6b4;
+  --chrome: #c6c6c6; --chrome-ink: #111; --hi: #fff; --lo: #707070;
+  --sign: #ffe419; --red: #b3140d;
+  --mono: ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #003c3f;
+    --paper: #17131f; --ink: #f1ebdf; --soft: #bdb3c9;
+    --link: #8fc1ff; --star: #ff8fc4; --rule: #453d54;
+  }
+}
+
+* { box-sizing: border-box; }
 body {
-        background:url("./static/bg.jpg")
-    }
+  margin: 0; padding: 1.5rem 1rem 3rem;
+  background: var(--desk); color: var(--ink);
+  font: 1.0625rem/1.65 Verdana, "DejaVu Sans", Geneva, sans-serif;
+}
+.wrap { max-width: 54rem; margin: 0 auto; }
+
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 1; padding: .75rem 1rem; background: #fff; color: #0b3fa8; }
+.skip:focus { top: 1rem; }
+
+/* Truck-art name plate */
+.sign {
+  width: fit-content; max-width: calc(100% - 21px); margin: .5rem 0 2.2rem 5px; padding: .9rem 1.6rem .7rem;
+  background: var(--sign); color: var(--red);
+  border: 5px solid var(--red); outline: 5px solid var(--sign);
+  box-shadow: 11px 11px 0 5px #1a0f2e;
+  transform: rotate(-1.2deg);
+  font-family: "Baloo 2", Verdana, sans-serif;
+}
+.sign h1 { margin: 0; font-size: clamp(2rem, 8vw, 4rem); line-height: 1; font-weight: 800; }
+.sign p { margin: .3rem 0 0; color: #1a0f2e; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+
+/* Win95 frame around an Emacs buffer */
+.frame { background: var(--chrome); color: var(--chrome-ink); padding: 4px; border: 2px solid; border-color: var(--hi) #000 #000 var(--hi); }
+.title { margin: 0; max-width: none; padding: .3rem .6rem; background: #000080; color: #fff; font: bold .95rem/1.5 var(--mono); }
+nav ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+nav a { display: block; min-height: 44px; padding: .6rem .8rem; color: var(--chrome-ink); }
+nav a:hover { background: #000080; color: #fff; }
+nav a:focus-visible { outline-color: #000080; outline-offset: -3px; }
+main { padding: 1rem clamp(1rem, 4vw, 2.5rem) 2rem; background: var(--paper); color: var(--ink); border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+main:focus { outline: none; }
+.modeline { margin: 0; padding: .35rem .6rem; font: .875rem/1.5 var(--mono); }
+
+section { padding-top: 1.25rem; }
+h2 { margin: 0 0 .6rem; font: bold 1.4rem/1.3 var(--mono); }
+h2::before { content: "* "; content: "* " / ""; color: var(--star); }
+main p { margin: 0 0 1rem; max-width: 65ch; }
+
+.projects { margin: 0 0 1rem; }
+.projects div { padding: .8rem 0; border-top: 1px solid var(--rule); }
+.projects dt { font-weight: bold; }
+.projects dd { margin: .15rem 0 0; max-width: 65ch; }
+.projects .stack { color: var(--soft); font: .9rem/1.5 var(--mono); }
+
+.log { margin: 0; padding: 0; list-style: none; }
+.log li { display: grid; grid-template-columns: 11rem 1fr; gap: 0 1.25rem; padding: .5rem 0; }
+.log b { font-family: var(--mono); color: var(--star); }
+.links { padding-left: 1.25rem; margin: 0; }
+.links li { padding: .3rem 0; }
+footer { padding-top: 1.5rem; color: #fff; font-size: .95rem; }
+footer a { color: #fff; }
+footer a:focus-visible { outline-color: #fff; }
+
+@media (max-width: 36rem) {
+  .log li { grid-template-columns: 1fr; }
+  .sign { padding-inline: 1rem; }
+}
 </style>
+</head>
 <body>
-  <header>
-    <h1>thejeswi's musings</h1>
-    <nav>
-      <ul class="nav navbar-nav">
-          <li class="active"><a href="./">About</a></li>
-        
-          <li><a href="./blog/">Blog</a></li>
-        
-          <li><a href="./projects/">Projects</a></li>
-        
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="sign">
+    <h1>Thejeswi Preetham</h1>
+    <p><span lang="kn">ನಮಸ್ಕಾರ</span>! Horn OK Please.</p>
+  </header>
+
+  <div class="frame">
+    <p class="title" aria-hidden="true">emacs@thejeswi: index.org</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#hardware">Hardware</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-  </header>
-  <div class="page">
-    
-  <h2>Welcome to thejeswi&#39;s musings!</h2>
-  <p>I am a programmer who likes to work with NLP, machine learning and webapps.
-I love to use Python and JavaScript to get my tasks done. I also like using C and Rust in my projects. This website has blogs posts about my musings and some of my projects.</p>
-<p>Credit to <a href="https://unsplash.com/@martinjphoto">@martinjphoto</a> for the background image.</p>
 
+    <main id="main" tabindex="-1">
+      <section id="about" aria-labelledby="h-about">
+        <h2 id="h-about">About</h2>
+        <p>I’m a software engineer in Berlin. By day I build backend services and data pipelines, mostly in Python and Kotlin. The rest of the time I take things apart: bikes, computers, German law.</p>
+        <p>I used to export my GameMaker games, split them into a multi-part WinZip and copy the parts onto a stack of floppies to share them. Now I run parallel agents on a game prototype that exports straight to the browser.</p>
+        <p>I’m still an old-school Emacs user and I love open source. Lately I’m also into Rust, WebAssembly and WebGPU.</p>
+      </section>
 
+      <section id="projects" aria-labelledby="h-projects">
+        <h2 id="h-projects">Projects</h2>
+        <dl class="projects">
+          <div>
+            <dt><a href="https://thejeswi.github.io/littletusk/">Little Tusk</a></dt>
+            <dd>A small elephant that helps seniors, and anyone who finds the web confusing. It points at the right button and explains it in plain words.</dd>
+            <dd class="stack">Chrome extension, TypeScript</dd>
+          </div>
+          <div>
+            <dt><a href="https://thejeswi.github.io/rc100/">RC100 Workshop</a></dt>
+            <dd>My Triban RC100 bike in 3D. Recolour it, take it apart, follow the cables and check which parts fit.</dd>
+            <dd class="stack">3D model, parts inventory</dd>
+          </div>
+          <div>
+            <dt><a href="soul98/">SOUL.EXE</a></dt>
+            <dd>A Windows 98 desktop pasted onto Indian truck art, with a paint program where the ink grows.</dd>
+            <dd class="stack">WebGPU, with WebGL and canvas fallbacks</dd>
+          </div>
+          <div>
+            <dt><a href="https://thejeswi.github.io/meowdoku-web/">Meowdoku</a></dt>
+            <dd>A logic puzzle with cats: one per row, column and colour, and no two may touch.</dd>
+            <dd class="stack">Rust, WebAssembly</dd>
+          </div>
+          <div>
+            <dt><a href="https://github.com/thejeswi/BobGoesToJail">BobGoesToJail</a></dt>
+            <dd>Reads the German criminal code in English translation and works out whether Bob goes to jail. Built with Fabian Göttl and Aaron Kopp.</dd>
+            <dd class="stack">Python, NLP</dd>
+          </div>
+        </dl>
+        <p><a href="projects/">Older projects</a></p>
+      </section>
+
+      <section id="hardware" aria-labelledby="h-hardware">
+        <h2 id="h-hardware">Hardware</h2>
+        <p>Newest first:</p>
+        <ol class="log" reversed>
+          <li><b>Proxmox</b> <span>My homelab. It runs Home Assistant, which talks to ESP32 devices I build with ESPHome.</span></li>
+          <li><b>Raspberry Pi</b> <span>A whole Linux machine on a small board.</span></li>
+          <li><b>Arduino</b> <span>Quick prototypes.</span></li>
+          <li><b>8051</b> <span>Where microcontrollers began for me.</span></li>
+          <li><b>PCs</b> <span>I’ve assembled many, and I know SSDs well.</span></li>
+          <li><b>DOS, Windows 95</b> <span>Where it all started.</span></li>
+        </ol>
+      </section>
+
+      <section id="writing" aria-labelledby="h-writing">
+        <h2 id="h-writing">Writing</h2>
+        <p>Two posts from 2018:</p>
+        <ul class="links">
+          <li><a href="blog/toying-with-an-idea-for-an-ideation-platform/">Toying with an idea for an ideation platform</a></li>
+          <li><a href="blog/static-site-generation-with-lektor/">Static site generation with Lektor</a></li>
+        </ul>
+      </section>
+
+      <section id="contact" aria-labelledby="h-contact">
+        <h2 id="h-contact">Contact</h2>
+        <ul class="links">
+          <li><a href="https://github.com/thejeswi">GitHub: thejeswi</a></li>
+          <li><a href="https://www.linkedin.com/in/thejeswi">LinkedIn: thejeswi</a></li>
+        </ul>
+      </section>
+    </main>
+    <p class="modeline" aria-hidden="true">-UUU:----F1&nbsp; index.org &nbsp; All &nbsp; (Org)</p>
   </div>
-  </body>
-<link rel="stylesheet" href="./static/pygments.css">
+
+  <footer>Night-sky photo on the older pages by <a href="https://unsplash.com/@martinjphoto">@martinjphoto</a>.</footer>
+</div>
+</body>
+</html>
