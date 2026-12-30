@@ -34,13 +34,12 @@ section { padding-top: 5rem; }
 
 /* Start screen */
 .tiles { --n: 4; display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-auto-rows: calc((min(100vw, 64rem) - 2.5rem - (var(--n) - 1) * 12px) / var(--n)); gap: 12px; margin: 2.5rem 0 0; padding: 0; list-style: none; perspective: 1200px; }
-.tiles .wide { grid-column: span 2; }
 .tile { position: relative; display: block; height: 100%; overflow: hidden; background: var(--accent); color: #fff; line-height: 1.3; text-decoration: none; }
 .tile b { position: absolute; left: .75rem; bottom: .5rem; font-weight: 400; }
 .tile .big { position: absolute; left: .7rem; top: .2rem; font: 300 clamp(2.2rem, 7vw, 3.6rem)/1.2 "Segoe UI Light", "Segoe UI", Selawik, sans-serif; }
 .faces { display: block; height: 200%; }
-.faces > span { position: relative; display: block; height: 50%; padding: .7rem .75rem; text-transform: none; }
-.faces img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.faces > span { position: relative; display: block; height: 50%; padding: .7rem .75rem; }
+.faces > span + span { text-transform: none; }
 .tile:hover .faces, .tile:focus-visible .faces { transform: translateY(-50%); }
 
 /* Pages */
@@ -87,14 +86,10 @@ footer { padding-top: 5rem; color: var(--soft); font-size: 1rem; }
     <p class="lead">I’m a backend and data engineer in Berlin. I like products you can hold.</p>
     <nav aria-label="Start">
       <ul class="tiles">
-        <li class="wide" style="--i:0"><a class="tile" href="#little-tusk"><span class="faces"><span><img src="static/littletusk.webp" alt=""></span><span>An elephant that helps people who find the web confusing.<b>Little Tusk</b></span></span></a></li>
-        <li style="--i:1"><a class="tile" href="#experience"><span class="big" aria-hidden="true">7 yrs</span><b>Experience</b></a></li>
-        <li style="--i:2"><a class="tile" href="#hardware"><span class="big" aria-hidden="true">ESP32</span><b>Hardware</b></a></li>
-        <li style="--i:3"><a class="tile" href="#about"><span class="big" aria-hidden="true">hi</span><b>About</b></a></li>
-        <li style="--i:4"><a class="tile" href="#contact"><span class="big" aria-hidden="true">@</span><b>Contact</b></a></li>
-        <li class="wide" style="--i:5"><a class="tile" href="#rc100"><span class="faces"><span><img src="static/rc100.webp" alt=""></span><span>My bike in 3D. Recolour it and take it apart.<b>RC100 Workshop</b></span></span></a></li>
-        <li class="wide" style="--i:6"><a class="tile" href="#soul98"><span class="faces"><span><img src="static/soul98.webp" alt=""></span><span>Windows 98 meets Indian truck art, on WebGPU.<b>SOUL.EXE</b></span></span></a></li>
-        <li class="wide" style="--i:7"><a class="tile" href="#meowdoku"><span class="faces"><span><img src="static/meowdoku.webp" alt=""></span><span>A logic puzzle with cats, in Rust.<b>Meowdoku</b></span></span></a></li>
+        <li style="--i:0"><a class="tile" href="#projects"><span class="faces"><span><span class="big" aria-hidden="true">4</span><b>Projects</b></span><span>Little Tusk, RC100, SOUL.EXE, Meowdoku</span></span></a></li>
+        <li style="--i:1"><a class="tile" href="#experience"><span class="faces"><span><span class="big" aria-hidden="true">7 yrs</span><b>Experience</b></span><span>Zalando, HolidayCheck, Passau, EZ3-India</span></span></a></li>
+        <li style="--i:2"><a class="tile" href="#hardware"><span class="faces"><span><span class="big" aria-hidden="true">esp32</span><b>Hardware</b></span><span>Proxmox, Raspberry Pi, Arduino, 8051</span></span></a></li>
+        <li style="--i:3"><a class="tile" href="#contact"><span class="faces"><span><span class="big" aria-hidden="true">@</span><b>Contact</b></span><span>GitHub and LinkedIn</span></span></a></li>
       </ul>
     </nav>
   </header>
@@ -175,7 +170,6 @@ footer { padding-top: 5rem; color: var(--soft); font-size: 1rem; }
 
   <footer>
     <p>Design reference: <a href="https://archive.org/details/ui-design-and-interaction-guide-for-windows-phone-7-v-2.0">UI Design and Interaction Guide for Windows Phone 7</a> (Microsoft, 2010).</p>
-    <p><a href="blog/">Old blog posts</a> from 2018. Their night-sky photo is by <a href="https://unsplash.com/@martinjphoto">@martinjphoto</a>.</p>
   </footer>
 </div>
 </body>
